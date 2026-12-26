@@ -11,7 +11,7 @@ h1{font-size:26px;font-weight:600;text-align:center;margin:0}
 .row{display:grid;grid-template-columns:repeat(5,1fr);gap:32px 28px;margin-top:32px}
 .row.wide{display:flex;justify-content:center;margin-top:40px}
 .wide figure{width:calc(50% - 14px)}
-figure{margin:0;min-width:0}
+figure{margin:0;min-width:0;scroll-margin-top:40px}
 .t{position:relative;display:block;width:100%;padding:0;border:0;background:#ddd;border-radius:6px;overflow:hidden;cursor:pointer;aspect-ratio:9/16;-webkit-tap-highlight-color:transparent}
 .wide .t{aspect-ratio:16/9}
 .span{grid-column:span 3}
