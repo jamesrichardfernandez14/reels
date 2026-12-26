@@ -1,4 +1,4 @@
-// Videos on screen play silently. Tapping one restarts it with sound and silences the rest.
+// Videos on screen play silently from light copies. Tapping one loads the full version, restarts it with sound and silences the rest.
 const tiles=[...document.querySelectorAll('.t')];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const play=v=>v.play().catch(()=>{});
@@ -14,7 +14,10 @@ tiles.forEach(t=>{
     const on=v.muted;
     tiles.forEach(o=>o!==t&&sound(o,false));
     sound(t,on);
-    if(on)v.currentTime=0;
+    if(on){
+      if(v.dataset.full){v.src=v.dataset.full;delete v.dataset.full}
+      v.currentTime=0;
+    }
     play(v);
   };
   v.ontimeupdate=()=>{bar.style.width=(v.duration?100*v.currentTime/v.duration:0)+'%'};
